@@ -8,6 +8,14 @@
 
 Dự án phân vùng từng pixel trong ảnh hoặc video đường phố thành bốn lớp gồm đường, phương tiện, người đi bộ và nền. Nhóm so sánh U-Net, Fast-SCNN, ENet và SegFormer-B0 trên Cityscapes. Repository có script huấn luyện, đánh giá bằng PyTorch, demo Streamlit và một checkpoint U-Net để chạy inference (suy luận) trên ảnh và video.
 
+| Ảnh thật | Mask dự đoán | Overlay |
+| --- | --- | --- |
+| ![Khung hình đường phố Việt Nam của dự án](docs/readme/street-input.png) | ![Mask bốn lớp do U-Net dự đoán](docs/readme/street-mask.png) | ![Mask U-Net phủ lên ảnh đường phố](docs/readme/street-overlay.png) |
+
+Checkpoint U-Net ở epoch 55 chạy trên một khung hình thật của dự án. Màu tím là đường, xanh dương là phương tiện, đỏ là người đi bộ và người điều khiển xe, xanh lá là nền. Đây là ví dụ để quan sát kết quả dự đoán.
+
+[Chạy ảnh mẫu trên CPU](#chạy-nhanh) · [Xem kết quả benchmark](#kết-quả)
+
 ## Mục lục
 
 - [Chạy nhanh](#chạy-nhanh)
@@ -28,10 +36,10 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-Chọn một ảnh đường phố mà bạn có quyền sử dụng. Thay `path/to/street.jpg` bằng đường dẫn ảnh.
+Lệnh dưới đây chạy trên đúng ảnh minh họa ở đầu trang. Bạn có thể thay đường dẫn ảnh mẫu bằng ảnh của mình.
 
 ```bash
-uv run python scripts/predict_image.py --device cpu --image path/to/street.jpg --output-dir outputs/quickstart-image
+uv run python scripts/predict_image.py --device cpu --image docs/readme/street-input.png --output-dir outputs/quickstart-image
 ```
 
 Lệnh kiểm tra checksum của checkpoint rồi lưu mask mã lớp (`mask.png`), mask tại độ phân giải của mô hình (`mask-model.png`), mask màu (`mask-color.png`), ảnh phủ mask (`overlay.png`) và metadata (`prediction.json`). Dùng thư mục đầu ra mới cho mỗi lần chạy.
@@ -54,7 +62,11 @@ Bảng ghi trung bình và độ lệch chuẩn mẫu qua seed 42, 43 và 44 ở
 | SegFormer-B0, huấn luyện từ đầu | 74,49 ± 0,37 |
 | SegFormer-B0, encoder ImageNet-1K | 84,47 ± 0,07 |
 
-mIoU là giá trị trung bình của tỷ lệ phần giao trên phần hợp qua bốn lớp. Demo dùng checkpoint U-Net ở epoch 55 của thí nghiệm trước. Bảng trên tổng hợp một nhóm thí nghiệm riêng.
+mIoU là giá trị trung bình của tỷ lệ phần giao trên phần hợp qua bốn lớp.
+
+![mIoU trên Cityscapes validation theo FPS xử lý ảnh đơn trên Jetson Orin Nano](docs/readme/jetson-quality-speed.png)
+
+Trục ngang là tốc độ xử lý ảnh đơn bằng CUDA trên Jetson Orin Nano ở batch size 1 và kích thước đầu vào 256 × 512. Phép đo tính từ preprocessing, truyền dữ liệu, suy luận đến khôi phục kích thước mask.
 
 ## Huấn luyện và kiểm thử
 
@@ -80,6 +92,7 @@ uv run python -m pytest -q
 app/              Demo ảnh và video bằng Streamlit
 checkpoints/      Trọng số suy luận U-Net
 configs/          Cấu hình huấn luyện và manifest của demo
+docs/readme/      Ảnh mẫu thật, kết quả dự đoán và biểu đồ benchmark
 scripts/          Chuẩn bị dữ liệu, huấn luyện, đánh giá, suy luận và benchmark
 src/
   data/           Đọc dữ liệu, ánh xạ nhãn và biến đổi đầu vào
@@ -97,6 +110,8 @@ Phần đóng góp trong dự án gốc được ghi nhận theo tài khoản Gi
 - [@ti014](https://github.com/ti014) — triển khai mô hình, pipeline huấn luyện, inference và benchmark trên Jetson.
 - [@nguyentrinhbt](https://github.com/nguyentrinhbt) — ánh xạ nhãn Cityscapes, dataset, augmentation, công cụ đánh giá và visualization kết quả phân vùng.
 - [@nguyentinbt](https://github.com/nguyentinbt) — merge pull request ánh xạ nhãn Cityscapes.
+
+Nếu thấy dự án hữu ích, bạn có thể bấm **Star** trên GitHub.
 
 ## Điều kiện sử dụng
 

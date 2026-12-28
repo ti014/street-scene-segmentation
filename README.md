@@ -8,6 +8,14 @@
 
 Segment street images and videos into four classes covering road, vehicle, pedestrian, and background. The project compares U-Net, Fast-SCNN, ENet, and SegFormer-B0 on Cityscapes. It provides PyTorch training and evaluation scripts, a Streamlit demo, and a U-Net checkpoint for image and video inference.
 
+| Real input | Predicted mask | Overlay |
+| --- | --- | --- |
+| ![Street frame from the project's Vietnam footage](docs/readme/street-input.png) | ![Four-class U-Net mask](docs/readme/street-mask.png) | ![U-Net prediction overlaid on the street frame](docs/readme/street-overlay.png) |
+
+The included epoch-55 U-Net checkpoint produced this prediction on a real street frame from the project. Purple marks road, blue marks vehicles, red marks pedestrians and riders, and green marks background. The frame is a qualitative example.
+
+[Run this sample on CPU](#quick-start) · [See the benchmarks](#results)
+
 ## Contents
 
 - [Quick start](#quick-start)
@@ -28,10 +36,10 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-Segment a street image you can use. Replace `path/to/street.jpg` with the image path.
+Run inference on the same image shown above. You can replace the sample path with your own image.
 
 ```bash
-uv run python scripts/predict_image.py --device cpu --image path/to/street.jpg --output-dir outputs/quickstart-image
+uv run python scripts/predict_image.py --device cpu --image docs/readme/street-input.png --output-dir outputs/quickstart-image
 ```
 
 The command checks the checkpoint checksum and saves a class-ID mask (`mask.png`), a mask at model resolution (`mask-model.png`), a color mask (`mask-color.png`), an overlay (`overlay.png`), and metadata (`prediction.json`). Each run needs a new output directory.
@@ -54,7 +62,11 @@ The table reports mean and sample standard deviation across seeds 42, 43, and 44
 | SegFormer-B0, trained from scratch | 74.49 ± 0.37 |
 | SegFormer-B0, ImageNet-1K encoder | 84.47 ± 0.07 |
 
-mIoU is the mean intersection over union across the four classes. The demo uses the earlier epoch-55 U-Net checkpoint. The table summarizes a separate series of runs.
+mIoU is the mean intersection over union across the four classes.
+
+![Cityscapes validation mIoU versus single-image FPS on Jetson Orin Nano](docs/readme/jetson-quality-speed.png)
+
+The horizontal axis shows single-image CUDA throughput on Jetson Orin Nano with batch size 1 and 256 × 512 inputs. The measurement covers preprocessing, device transfers, inference, and mask restoration.
 
 ## Training and tests
 
@@ -80,6 +92,7 @@ uv run python -m pytest -q
 app/              Streamlit image and video demo
 checkpoints/      U-Net inference weights
 configs/          Training recipes and demo manifest
+docs/readme/      Real sample frame, predictions, and benchmark figure
 scripts/          Data preparation, training, evaluation, inference, and benchmarking
 src/
   data/           Dataset loaders, label mapping, and transforms
@@ -97,6 +110,8 @@ The original project contributions are credited by GitHub account.
 - [@ti014](https://github.com/ti014) — model implementations, training pipeline, and Jetson inference and benchmarks.
 - [@nguyentrinhbt](https://github.com/nguyentrinhbt) — Cityscapes label mapping, dataset and augmentation, evaluation tooling, and segmentation visualizations.
 - [@nguyentinbt](https://github.com/nguyentinbt) — merged the Cityscapes label-mapping pull request.
+
+If you find the project useful, you can star it on GitHub.
 
 ## Usage terms
 
