@@ -1,0 +1,18 @@
+arch: segformer_b0
+initialization: pretrained
+pretrained_model_id: nvidia/mit-b0
+pretrained_revision: 80983a413c30d36a39c20203974ae7807835e2b4
+pretrained_sha256: 4af8348c2a802bf76115d34797ff5ce1d9f110bb8593c22d9b66d8bd7fa227fc
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 60
+learning_rate: 0.0001
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

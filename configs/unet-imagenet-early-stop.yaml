@@ -1,0 +1,20 @@
+# Multi-seed comparison: 42/43/44 generated without changing this template.
+arch: unet
+normalization: imagenet
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 100
+learning_rate: 0.0001
+ignore_index: 255
+loss: ce_dice
+early_stopping:
+  patience: 10
+  min_delta: 0.001
+  start_epoch: 30
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

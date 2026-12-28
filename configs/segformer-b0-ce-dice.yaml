@@ -1,0 +1,17 @@
+# X01 comparison: SegFormer-B0 from scratch with the unchanged U-Net CE + Dice recipe.
+# Only the architecture differs from configs/unet-ce-dice.yaml.
+arch: segformer_b0
+backend: pytorch
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.0001
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

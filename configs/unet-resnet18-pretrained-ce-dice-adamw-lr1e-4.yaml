@@ -1,0 +1,20 @@
+# X08 size-matched CNN: U-Net decoder on an ImageNet-1k pretrained ResNet-18 encoder
+# (torchvision IMAGENET1K_V1, pinned SHA-256). Only arch differs from the SegFormer-B1 config.
+arch: unet_resnet18
+input_norm: imagenet
+pretrained: imagenet
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.0001
+optimizer: adamw
+weight_decay: 0.01
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

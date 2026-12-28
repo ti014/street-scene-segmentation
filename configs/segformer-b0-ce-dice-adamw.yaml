@@ -1,0 +1,20 @@
+# X02 2x2 recipe comparison: configs/segformer-b0-ce-dice.yaml with AdamW (lr 6e-5,
+# weight decay 0.01 on weights only) instead of constant Adam lr 1e-4.
+# Only the architecture differs from configs/unet-ce-dice-adamw.yaml.
+arch: segformer_b0
+backend: pytorch
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.00006
+optimizer: adamw
+weight_decay: 0.01
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

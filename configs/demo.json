@@ -1,0 +1,12 @@
+{
+  "name": "CNN U-Net · CE + Dice",
+  "checkpoint": "checkpoints/demo-unet.pt",
+  "sha256": "84201e81875571a31ab7d66df9eb4f9241a0742f71d1a6e1be8d97b68d9ed83c",
+  "epoch": 55,
+  "loss": "ce_dice",
+  "image_size": [
+    256,
+    512
+  ],
+  "samples": []
+}

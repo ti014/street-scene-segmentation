@@ -1,0 +1,21 @@
+# X04: configs/segformer-b0-ce-dice-adamw-lr1e-4.yaml (recipe C) plus a random zoom-in crop
+# (scale 1.0-2.0, then crop back to 256x512) before the horizontal flip.
+# Only the architecture differs from configs/unet-ce-dice-adamw-lr1e-4-zoom.yaml.
+arch: segformer_b0
+backend: pytorch
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.0001
+optimizer: adamw
+weight_decay: 0.01
+random_scale: [1.0, 2.0]
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

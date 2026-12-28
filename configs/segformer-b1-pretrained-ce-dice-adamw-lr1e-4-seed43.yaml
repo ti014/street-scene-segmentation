@@ -1,0 +1,21 @@
+# X09 seed replicate: identical to configs/segformer-b1-pretrained-ce-dice-adamw-lr1e-4.yaml except seed 43.
+# X08: recipe C with an ImageNet-1k pretrained MiT-B1 encoder (nvidia/mit-b1, pinned SHA-256)
+# and ImageNet input normalization inside the model. Only arch differs from the B0 X06 config.
+arch: segformer_b1
+input_norm: imagenet
+pretrained: imagenet
+seed: 43
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.0001
+optimizer: adamw
+weight_decay: 0.01
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background

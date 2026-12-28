@@ -1,0 +1,2 @@
+# Test-only tools; install alongside requirements.txt (and requirements-segformer.txt for SegFormer tests).
+pytest

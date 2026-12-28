@@ -1,0 +1,20 @@
+# X05: recipe C (AdamW lr 1e-4, wd 0.01) with the SegFormer-B0-HR variant: MiT-B0 encoder,
+# all-MLP decoder and a stride-2 detail branch from the image. Not the reference SegFormer.
+# Only the architecture differs from configs/unet-ce-dice-adamw-lr1e-4.yaml and
+# configs/segformer-b0-ce-dice-adamw-lr1e-4.yaml.
+arch: segformer_b0_hr
+seed: 42
+num_classes: 4
+image_size: [256, 512]
+batch_size: 4
+num_epochs: 30
+learning_rate: 0.0001
+optimizer: adamw
+weight_decay: 0.01
+ignore_index: 255
+loss: ce_dice
+classes:
+  0: road
+  1: vehicle
+  2: pedestrian
+  3: background
