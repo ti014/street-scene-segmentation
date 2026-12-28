@@ -67,7 +67,7 @@ uv run python scripts/train_baseline.py --config configs/unet-ce-dice-early-stop
 uv run python scripts/evaluate_checkpoint.py --checkpoint checkpoints/my-unet/best.pt --device cpu --output-dir outputs/my-eval
 ```
 
-Lệnh đánh giá lưu IoU theo lớp và mIoU vào thư mục đầu ra. Các cấu hình huấn luyện nằm trong [configs/](configs/). Kiểm thử SegFormer cần thêm bộ thư viện Transformers.
+Lệnh đánh giá lưu IoU theo lớp và mIoU vào thư mục đầu ra. Các cấu hình huấn luyện nằm trong [configs/](configs/). Kiểm thử SegFormer dùng Transformers 5.25.0 và PyTorch từ 2.8. Trình nạp cũng đọc được checkpoint từ phiên bản Transformers cũ của dự án để chạy suy luận.
 
 ```bash
 uv pip install -r requirements.txt -r requirements-segformer.txt -r requirements-dev.txt

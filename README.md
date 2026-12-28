@@ -67,7 +67,7 @@ uv run python scripts/train_baseline.py --config configs/unet-ce-dice-early-stop
 uv run python scripts/evaluate_checkpoint.py --checkpoint checkpoints/my-unet/best.pt --device cpu --output-dir outputs/my-eval
 ```
 
-The evaluation writes per-class IoU and mIoU to the output directory. Training recipes live in [configs/](configs/). SegFormer tests also use the optional Transformers dependencies.
+The evaluation writes per-class IoU and mIoU to the output directory. Training recipes live in [configs/](configs/). SegFormer tests use the optional Transformers 5.25.0 runtime with PyTorch 2.8 or later. The loader accepts checkpoints from the project's older Transformers runtime for inference.
 
 ```bash
 uv pip install -r requirements.txt -r requirements-segformer.txt -r requirements-dev.txt
