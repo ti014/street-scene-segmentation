@@ -1,4 +1,4 @@
-<a href="README.md"><img src="https://flagcdn.com/20x15/us.png" alt="English" width="20" height="15"> English</a> · <a href="README.vi.md"><img src="https://flagcdn.com/20x15/vn.png" alt="Tiếng Việt" width="20" height="15"> Tiếng Việt</a>
+[English](README.md) · [Tiếng Việt](README.vi.md)
 
 <hr>
 
